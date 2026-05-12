@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block 'title' %}Home{% endblock %}
+
+{% block 'body' %}
+{{request.path}}
+
+
+    <img src="{% static 'images/mq5.png' %}" style="width: 100px">
+
+    <h1 class="danger">Home Page</h1>
+    <h2>Welcome : {{ per.name }}</h2>
+    {% if per.age >= 18 %}
+        <p style="color: blue;">Age: {{ per.age }}</p>
+        <h2>age is greater than 18</h2>
+    {% else %}
+        <h2 style="color: red;">age is not greater than 18</h2>
+    {% endif %}
+    <p>{{ per.city }}</p>
+    {% for i in per.contact %}
+        <h2>Contact: {{ i }}</h2>
+    {% endfor %}
+
+ {% endblock %}
