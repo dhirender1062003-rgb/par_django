@@ -7,7 +7,9 @@ def home(request):
     #    "name": "gdyug",
     #    "age":20
    # }
-    return render(request, "index.html")
+
+    data= course.objects.all()
+    return render(request, "index.html",{'data':data})
 def about(request):
     return render(request, "about.html")
 def contact(request):
@@ -33,3 +35,10 @@ def Course(request):
         "course_details": courses
     }
     return render(request, "course.html", {'data': data})
+def courseDetail(request,courseId):
+    courseDetail = course.objects.get(id=courseId)
+
+    data={
+        'courseDetail':courseDetail
+    }
+    return render(request, 'courseDetail.html', data)

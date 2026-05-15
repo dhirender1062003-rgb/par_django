@@ -2,3 +2,9 @@ a{
     text-decoration: none;
     color: whitesmoke;
 }
+
+marquee{
+    background-color: rgb(7, 75, 75);
+    height: 50px;
+    line-height: 50px;
+}

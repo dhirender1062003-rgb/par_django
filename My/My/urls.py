@@ -25,6 +25,6 @@ urlpatterns = [
     path('login/', views.login),
     path('register/', views.register),
     # path('course/<slug:cid>', views.Course)
-    path('courses/', views.Course)
-
+    path('courses/', views.Course),
+    path('course/<courseId>', views.courseDetail)
 ]  

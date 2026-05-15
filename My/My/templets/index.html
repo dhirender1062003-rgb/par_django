@@ -3,11 +3,23 @@
 {% block 'title' %}Home{% endblock %}
 
 {% block 'body' %}
-{{request.path}}
-
-
+     <marquee  onmouseover="stop()" onmouseout="start()" >
+         {% for course in data %}
+         <a href="/course/{{course.id}}">{{course.Course_title}}</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+         &nbsp;&nbsp;&nbsp;
+         {% endfor %}
+     </marquee>
+     
+     <script>
+         function stop() {
+             document.getElementById('myMarquee').stop();
+         }
+         function start() {
+             document.getElementById('myMarquee').start();
+         }
+     </script> 
     <img src="{% static 'images/mq5.png' %}" style="width: 100px">
-
+    
     <h1 class="danger">Home Page</h1>
     <h2>Welcome : {{ per.name }}</h2>
     {% if per.age >= 18 %}
